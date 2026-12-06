@@ -1,6 +1,8 @@
 const inquiry = document.getElementById('inquiry');
 const review = document.getElementById('inquiry-review');
 const values = document.getElementById('review-values');
+const draftStep = document.getElementById('draft-step');
+const reviewStep = document.getElementById('review-step');
 const draftFields = [
   ['Topic', document.getElementById('topic')],
   ['Subject', document.getElementById('subject')],
@@ -38,11 +40,15 @@ inquiry.addEventListener('submit', event => {
   values.replaceChildren(...entries);
   inquiry.hidden = true;
   review.hidden = false;
+  draftStep.removeAttribute('aria-current');
+  reviewStep.setAttribute('aria-current', 'step');
   document.getElementById('review-title').focus();
 });
 
 document.getElementById('edit-draft').addEventListener('click', () => {
   review.hidden = true;
   inquiry.hidden = false;
+  reviewStep.removeAttribute('aria-current');
+  draftStep.setAttribute('aria-current', 'step');
   draftFields[0][1].focus();
 });
