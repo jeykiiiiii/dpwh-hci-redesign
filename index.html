@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | DPWH redesign prototype</title>
 <link rel="stylesheet" href="styles.css">
+<script src="hero-photos.js" defer></script>
 
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ribbon"><div class="wrap">Republic of the Philippines <span>Classroom prototype</span></div></div>
-<header><div class="wrap masthead">
-  <a class="brand" href="index.html"><img src="dpwh.ico" alt="" width="44" height="44"><span>Department of Public<br>Works and Highways</span></a>
+<header class="site-header"><div class="wrap masthead">
+  <a class="brand" href="index.html"><img src="dpwh.ico" alt="" width="48" height="48"><span><strong>DPWH</strong><small>Department of Public Works and Highways</small></span></a>
   <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="government-links.html">Government Links</a><a href="contact.html">Contact Us</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
@@ -22,7 +23,21 @@
       <p>Explore infrastructure projects, find a government agency, or get in touch with DPWH.</p>
       <div class="actions"><a class="action primary" href="projects.html">Explore projects <span aria-hidden="true">→</span></a><a class="action secondary" href="contact.html">Contact DPWH</a></div>
     </div>
-    <figure class="home-photo"><img src="binondo-intramuros.jpg" alt="Binondo–Intramuros Bridge over the Pasig River"><figcaption>Binondo–Intramuros Bridge, Manila</figcaption></figure>
+    <figure class="home-photo" id="hero-photos">
+      <div class="hero-photo-stack">
+        <img class="is-current" src="binondo-intramuros.jpg" alt="Binondo–Intramuros Bridge over the Pasig River" data-caption="Binondo–Intramuros Bridge, Manila">
+        <img src="plaridel-bypass.jpg" alt="Elevated Plaridel Bypass Road crossing fields" data-caption="Arterial Plaridel Bypass Road Project" aria-hidden="true">
+        <img src="cavitex-c5-sucat.jpg" alt="Lanes approaching the CAVITEX C-5 Link Sucat Interchange" data-caption="CAVITEX C-5 Link Sucat Interchange" aria-hidden="true">
+        <img src="panguil-bay-bridge.jpg" alt="Panguil Bay Bridge spanning the bay" data-caption="Panguil Bay Bridge" aria-hidden="true">
+      </div>
+      <div class="photo-controls" role="group" aria-label="Homepage photos" hidden>
+        <button type="button" id="photo-previous" aria-label="Previous photo">←</button>
+        <span id="photo-count" aria-hidden="true">1 / 4</span>
+        <button type="button" id="photo-next" aria-label="Next photo">→</button>
+        <button type="button" id="photo-play">Pause photos</button>
+      </div>
+      <figcaption id="hero-photo-caption" aria-live="off">Binondo–Intramuros Bridge, Manila</figcaption>
+    </figure>
   </div>
 </section>
 <section class="wrap section-block service-section" aria-labelledby="services-title">
@@ -53,6 +68,28 @@
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Department of Public Works and Highways</span><a href="https://www.dpwh.gov.ph/dpwh/">Official DPWH website ↗</a></div></footer>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-identity">
+      <img src="dpwh.ico" alt="" width="48" height="48" loading="lazy">
+      <div><small>Republic of the Philippines</small><strong>Department of Public Works and Highways</strong></div>
+    </div>
+    <nav aria-label="Footer site navigation">
+      <h2>Explore this site</h2>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Infrastructure Projects</a>
+      <a href="government-links.html">Government Links</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <nav aria-label="Official DPWH resources">
+      <h2>Official DPWH resources</h2>
+      <a href="https://www.dpwh.gov.ph/dpwh/">DPWH website ↗</a>
+      <a href="https://www.dpwh.gov.ph/dpwh/transparency">Transparency ↗</a>
+      <a href="https://www.dpwh.gov.ph/dpwh/citizens/charter">Citizen’s Charter ↗</a>
+      <a href="https://www.dpwh.gov.ph/dpwh/directory/index">Regional office directory ↗</a>
+    </nav>
+  </div>
+  <div class="footer-bottom"><div class="wrap"><span>DPWH website redesign · HCI classroom prototype</span><a href="#top">Back to top ↑</a></div></div>
+</footer>
 </body>
 </html>
