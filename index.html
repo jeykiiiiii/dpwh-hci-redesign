@@ -25,7 +25,7 @@
       <h1>Public works <em>and highways</em></h1>
       <p>Explore infrastructure projects, find a government agency, or get in touch with DPWH.</p>
       <div class="actions"><a class="action primary" href="projects.html">Explore projects <span class="button-icon" aria-hidden="true">→</span></a><a class="action secondary" href="contact.html">Contact DPWH</a></div>
-      <a class="assistant-jump" href="#dpwh-assistant">Ask the DPWH assistant <span aria-hidden="true">↓</span></a>
+      <button class="assistant-jump" type="button" data-open-assistant aria-haspopup="dialog" aria-controls="dpwh-assistant" hidden>Ask the DPWH assistant <span aria-hidden="true">↗</span></button>
     </div>
     <figure class="home-photo" id="hero-photos">
       <div class="hero-photo-stack">
@@ -52,12 +52,14 @@
     <a class="service-card" href="contact.html"><span class="service-icon" aria-hidden="true">✉</span><h3>Ask about a road or bridge</h3><p>Find your regional office or prepare an inquiry for the official DPWH form.</p><span class="service-cta">See contact options <span aria-hidden="true">→</span></span></a>
   </div>
 </section>
-<section class="wrap section-block assistant-section" id="dpwh-assistant" aria-labelledby="assistant-title">
+<button class="assistant-launcher" type="button" data-open-assistant aria-haspopup="dialog" aria-controls="dpwh-assistant" hidden><span class="assistant-chat-icon" aria-hidden="true"></span> Chat with DPWH</button>
+<dialog class="assistant-dialog" id="dpwh-assistant" aria-labelledby="assistant-title" aria-describedby="assistant-scope">
   <header class="assistant-heading">
-    <h2 id="assistant-title" tabindex="-1">Ask the DPWH assistant</h2>
-    <p id="assistant-scope">Search this prototype’s archived projects, government links, and contact guidance. Your questions stay in this tab. Leave out personal details.</p>
+    <div><h2 id="assistant-title">DPWH assistant</h2>
+    <p id="assistant-scope">Search archived projects, agencies, and contact guidance. Questions stay in this tab. Leave out personal details.</p></div>
+    <button class="assistant-close" type="button" id="assistant-close" aria-label="Close chat" autofocus>×</button>
   </header>
-  <div class="assistant-layout" id="assistant-ui" hidden>
+  <div class="assistant-layout">
     <div class="assistant-panel">
       <div class="assistant-toolbar"><h3>Conversation</h3><button class="quiet" id="assistant-reset" type="button" disabled>Clear chat</button></div>
       <div class="assistant-log" id="assistant-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
@@ -69,13 +71,12 @@
         </div>
       </form>
     </div>
-    <aside class="assistant-faq" aria-labelledby="assistant-faq-title">
-      <h3 id="assistant-faq-title">Frequently asked questions</h3>
+    <details class="assistant-faq" id="assistant-faq-panel">
+      <summary>Frequently asked questions</summary>
       <div id="assistant-faq"></div>
-    </aside>
+    </details>
   </div>
-  <noscript><p>Enable JavaScript to use the assistant, or browse <a href="projects.html">Projects</a> and <a href="government-links.html">Government Links</a>.</p></noscript>
-</section>
+</dialog>
 <section class="wrap section-block regional-section" aria-labelledby="regions-title">
   <div><h2 id="regions-title">Explore projects by region</h2><p>Browse records from the saved DPWH project directory.</p></div>
   <div class="region-links">

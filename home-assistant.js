@@ -159,13 +159,17 @@
     return {text:'I couldn’t find a reliable match in the local records. Try a project ID, location, agency acronym, or a question about contacting DPWH. Use official sources for current information.',links:[links.projects,links.agencies,links.contact]};
   }
 
-  const ui = document.getElementById('assistant-ui');
+  const dialog = document.getElementById('dpwh-assistant');
+  const openers = document.querySelectorAll('[data-open-assistant]');
+  const close = document.getElementById('assistant-close');
+  const faqPanel = document.getElementById('assistant-faq-panel');
   const form = document.getElementById('assistant-form');
   const input = document.getElementById('assistant-question');
   const log = document.getElementById('assistant-log');
   const reset = document.getElementById('assistant-reset');
   const faqList = document.getElementById('assistant-faq');
   let previousProject;
+  let opener;
   const greeting = 'Ask about a project, a government agency, or how to contact DPWH. You can also choose a FAQ.';
   function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -212,8 +216,9 @@
     button.type = 'button';
     button.addEventListener('click',() => {
       send(item.question);
+      if (matchMedia('(max-width: 700px)').matches) faqPanel.open = false;
       log.focus({preventScroll:true});
-      log.scrollIntoView({block:'nearest'});
+      log.scrollTop = log.scrollHeight;
     });
     faqList.append(button);
   }
@@ -227,5 +232,21 @@
     input.focus();
   });
   append('DPWH assistant',greeting);
-  ui.hidden = false;
+  for (const button of openers) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      opener = button;
+      faqPanel.open = !matchMedia('(max-width: 700px)').matches;
+      dialog.showModal();
+      log.scrollTop = log.scrollHeight;
+    });
+  }
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
 })();
