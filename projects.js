@@ -1,10 +1,3 @@
-const regionNames = {
-  NC: 'National Capital Region', CA: 'Cordillera Administrative Region', NW: 'Nationwide',
-  '1': 'Region I', '2': 'Region II', '3': 'Region III', '4A': 'Region IV-A',
-  '4B': 'MIMAROPA Region', '5': 'Region V', '6': 'Region VI', '7': 'Region VII',
-  '8': 'Region VIII', '09': 'Region IX', '10': 'Region X', '11': 'Region XI', '13': 'Region XIII'
-};
-const statusNames = {Comp: 'Completed', Ong: 'Ongoing', Nys: 'Not yet started', T: 'Terminated'};
 const filters = document.getElementById('project-filters');
 const query = document.getElementById('project-query');
 const region = document.getElementById('region');

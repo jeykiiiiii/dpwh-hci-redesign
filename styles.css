@@ -611,3 +611,61 @@ button:disabled { background: #dce4ec; border-color: #dce4ec; color: #3b5268; op
   .form-card form { grid-template-columns: minmax(0,1fr); }
 }
 
+
+/* Homepage local-data assistant */
+.assistant-jump {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  margin-top: 5px; color: #f4e7d6; text-underline-offset: .22em; font-size: .9rem; font-weight: 650;
+}
+.assistant-jump:hover { color: #ffbf77; }
+.assistant-jump:focus-visible { outline-color: #ffbf77; }
+.assistant-section { padding-block: clamp(25px,4vw,44px); scroll-margin-top: 16px; }
+.assistant-heading { margin-bottom: 13px; }
+.assistant-heading h2 { margin-bottom: 5px; }
+.assistant-heading p { margin: 0; color: var(--muted); max-width: 67ch; }
+.assistant-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(235px,310px); gap: 14px; }
+.assistant-panel, .assistant-faq {
+  min-width: 0; background: var(--paper,#fff); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--panel-shadow); overflow: hidden;
+  align-self: start;
+}
+.assistant-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 13px; background: #eaf2fa; border-bottom: 1px solid var(--line); }
+.assistant-toolbar h3, .assistant-faq h3 { margin: 0; font-size: 1rem; color: var(--ink-strong); }
+.assistant-toolbar button:disabled { color: #536b80; background: transparent; border-color: transparent; cursor: default; }
+.assistant-log {
+  display: flex; flex-direction: column; gap: 10px;
+  height: clamp(255px,36vw,345px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px; background: #f7fafd;
+}
+.assistant-log:focus-visible { outline: 3px solid #a44708; outline-offset: -3px; }
+.assistant-message {
+  align-self: flex-start; max-width: min(94%,64ch); overflow-wrap: anywhere;
+  border: 1px solid #d6e2ec; border-radius: 10px; background: #fff; padding: 8px 11px;
+}
+.assistant-message-user { align-self: flex-end; background: #e5f0fa; border-color: #c8dbeb; }
+.assistant-message h4 { margin: 0 0 2px; color: var(--blue); font-size: .77rem; }
+.assistant-message p { margin: 0; white-space: pre-wrap; font-size: .9rem; }
+.assistant-sources { margin: 7px 0 0; padding-left: 18px; font-size: .84rem; }
+.assistant-sources a { font-weight: 650; text-underline-offset: .16em; }
+.assistant-form { padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.assistant-form label { display: block; margin: 0 0 4px; font-size: .84rem; font-weight: 720; }
+.assistant-form .primary { flex: 0 0 auto; }
+.assistant-faq { padding: 11px; align-self: start; }
+.assistant-faq h3 { margin: 0 0 9px; }
+#assistant-faq { display: grid; gap: 5px; }
+.assistant-faq-button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  text-align: left; border-color: #d4e1eb; background: #f8fbfe; font-size: .83rem; padding: 8px 9px;
+}
+.assistant-faq-button::after { content: "→"; flex: 0 0 auto; color: var(--blue); }
+.assistant-faq-button:hover { background: #e7f1fa; border-color: #aac4da; }
+@media (max-width: 700px) {
+  .assistant-layout { grid-template-columns: minmax(0,1fr); }
+  #assistant-faq { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 400px) {
+  #assistant-faq { grid-template-columns: minmax(0,1fr); }
+  .assistant-form .input-row { gap: 5px; }
+  .assistant-form button { padding-inline: 9px; }
+}
+

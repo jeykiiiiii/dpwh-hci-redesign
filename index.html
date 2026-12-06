@@ -6,6 +6,9 @@
 <title>Home | DPWH redesign prototype</title>
 <link rel="stylesheet" href="styles.css">
 <script src="hero-photos.js" defer></script>
+<script src="projects-data.js" defer></script>
+<script src="directory.js" defer></script>
+<script src="home-assistant.js" defer></script>
 
 </head>
 <body id="top">
@@ -22,6 +25,7 @@
       <h1>Public works <em>and highways</em></h1>
       <p>Explore infrastructure projects, find a government agency, or get in touch with DPWH.</p>
       <div class="actions"><a class="action primary" href="projects.html">Explore projects <span class="button-icon" aria-hidden="true">→</span></a><a class="action secondary" href="contact.html">Contact DPWH</a></div>
+      <a class="assistant-jump" href="#dpwh-assistant">Ask the DPWH assistant <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="home-photo" id="hero-photos">
       <div class="hero-photo-stack">
@@ -47,6 +51,30 @@
     <a class="service-card" href="government-links.html"><span class="service-icon" aria-hidden="true">↗</span><h3>Find a government agency</h3><p>Search by acronym, browse by category, or describe the service you need.</p><span class="service-cta">Browse government links <span aria-hidden="true">→</span></span></a>
     <a class="service-card" href="contact.html"><span class="service-icon" aria-hidden="true">✉</span><h3>Ask about a road or bridge</h3><p>Find your regional office or prepare an inquiry for the official DPWH form.</p><span class="service-cta">See contact options <span aria-hidden="true">→</span></span></a>
   </div>
+</section>
+<section class="wrap section-block assistant-section" id="dpwh-assistant" aria-labelledby="assistant-title">
+  <header class="assistant-heading">
+    <h2 id="assistant-title" tabindex="-1">Ask the DPWH assistant</h2>
+    <p id="assistant-scope">Search this prototype’s archived projects, government links, and contact guidance. Your questions stay in this tab. Leave out personal details.</p>
+  </header>
+  <div class="assistant-layout" id="assistant-ui" hidden>
+    <div class="assistant-panel">
+      <div class="assistant-toolbar"><h3>Conversation</h3><button class="quiet" id="assistant-reset" type="button" disabled>Clear chat</button></div>
+      <div class="assistant-log" id="assistant-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+      <form class="assistant-form" id="assistant-form">
+        <label for="assistant-question">Your question</label>
+        <div class="input-row">
+          <input type="text" id="assistant-question" placeholder="Try a project name, agency, or service" maxlength="200" autocomplete="off" aria-describedby="assistant-scope" required>
+          <button type="submit" class="primary">Send <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+    <aside class="assistant-faq" aria-labelledby="assistant-faq-title">
+      <h3 id="assistant-faq-title">Frequently asked questions</h3>
+      <div id="assistant-faq"></div>
+    </aside>
+  </div>
+  <noscript><p>Enable JavaScript to use the assistant, or browse <a href="projects.html">Projects</a> and <a href="government-links.html">Government Links</a>.</p></noscript>
 </section>
 <section class="wrap section-block regional-section" aria-labelledby="regions-title">
   <div><h2 id="regions-title">Explore projects by region</h2><p>Browse records from the saved DPWH project directory.</p></div>
