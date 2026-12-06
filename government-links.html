@@ -21,7 +21,7 @@
   <p class="intro">Find the Philippine government office or public service you need.</p>
   <form class="search-panel" id="directory-search" aria-label="Agency search">
     <label for="search">Search by agency name or acronym</label>
-    <div class="input-row search-row"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Try BIR, PhilGEPS, or PAGASA" maxlength="120"><button type="button" id="clear" hidden>Clear</button></div>
+    <div class="input-row search-row"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Try BIR, PhilGEPS, or PAGASA" maxlength="120"><button type="button" id="clear" class="quiet" hidden>Clear</button></div>
   </form>
 </div></section>
 <div class="wrap workspace" id="directory">
@@ -47,7 +47,7 @@
     <div class="results-head"><div><h2 id="directory-title" tabindex="-1">Agency directory</h2><p id="count" role="status"></p></div><span class="external">Agency links open in a new tab ↗</span></div>
     <div id="applied" class="applied actions" hidden><span id="applied-label"></span><button id="undo" type="button">Undo filter</button></div>
     <ul id="results" class="results"></ul>
-    <div id="empty" class="empty" hidden><h3>No agencies found</h3><p id="empty-help">Try a shorter name, an acronym, or browse all categories.</p><div class="actions"><button id="widen" type="button" hidden>Search all categories</button><button id="reset" type="button">Reset filters</button></div></div>
+    <div id="empty" class="empty" hidden><h3>No agencies found</h3><p id="empty-help">Try a shorter name, an acronym, or browse all categories.</p><div class="actions"><button id="widen" type="button" class="primary" hidden>Search all categories</button><button id="reset" type="button">Reset filters</button></div></div>
     <noscript><p>Enable JavaScript to use the directory prototype.</p></noscript>
   </section>
 </div>

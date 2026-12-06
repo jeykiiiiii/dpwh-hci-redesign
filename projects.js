@@ -9,6 +9,7 @@ const filters = document.getElementById('project-filters');
 const query = document.getElementById('project-query');
 const region = document.getElementById('region');
 const status = document.getElementById('status');
+const sort = document.getElementById('project-sort');
 const results = document.getElementById('project-results');
 const count = document.getElementById('project-count');
 const empty = document.getElementById('project-empty');
@@ -58,11 +59,14 @@ function projectCard(record) {
 
 function matches() {
   const terms = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return projectRecords.filter(record => {
+  const filtered = projectRecords.filter(record => {
     const haystack = [record.id, record.name, record.location, record.office].join(' ').toLocaleLowerCase();
     return (!region.value || region.value === record.region) &&
       (!status.value || status.value === record.status) && terms.every(term => haystack.includes(term));
   });
+  if (sort.value === 'newest') filtered.sort((a, b) => Number(b.year) - Number(a.year));
+  if (sort.value === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+  return filtered;
 }
 
 function updateCount(total) {
@@ -78,7 +82,7 @@ function render() {
   updateCount(filtered.length);
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
-    for (const [key, value] of [['q', query.value.trim()], ['region', region.value], ['status', status.value]]) {
+    for (const [key, value] of [['q', query.value.trim()], ['region', region.value], ['status', status.value], ['sort', sort.value]]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -88,21 +92,37 @@ function render() {
 
 function reset() {
   filters.reset();
+  sort.value = '';
   render();
   query.focus();
 }
 
 addOptions(region, projectRecords, 'region', regionNames);
 addOptions(status, projectRecords, 'status', statusNames);
+const overview = document.getElementById('project-overview');
+const totals = new Map();
+for (const record of projectRecords) totals.set(record.status, (totals.get(record.status) ?? 0) + 1);
+for (const [label, quantity] of [
+  ['Snapshot records', projectRecords.length],
+  ...Object.entries(statusNames).map(([code, label]) => [label, totals.get(code) ?? 0])
+]) {
+  const metric = el('div');
+  metric.append(el('dt', label), el('dd', String(quantity)));
+  overview.append(metric);
+}
+overview.hidden = false;
 const initialFilters = new URLSearchParams(location.search);
 query.value = initialFilters.get('q')?.slice(0, 120) ?? '';
 for (const field of [region, status]) {
   const initialValue = initialFilters.get(field.id);
   if ([...field.options].some(option => option.value === initialValue)) field.value = initialValue;
 }
+const initialSort = initialFilters.get('sort');
+if ([...sort.options].some(option => option.value === initialSort)) sort.value = initialSort;
 query.addEventListener('input', render);
 region.addEventListener('change', render);
 status.addEventListener('change', render);
+sort.addEventListener('change', render);
 filters.addEventListener('submit', event => {
   event.preventDefault();
   document.getElementById('project-results-title').focus();

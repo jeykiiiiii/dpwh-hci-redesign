@@ -8,6 +8,20 @@ const draftFields = [
   ['Subject', document.getElementById('subject')],
   ['Message', document.getElementById('message')]
 ];
+const validationMessages = {topic: 'Select the topic that best describes your inquiry.', subject: 'Enter a short subject.', message: 'Enter the details of your inquiry.'};
+const message = document.getElementById('message');
+const messageCount = document.getElementById('message-count');
+inquiry.noValidate = true;
+
+function validate(field) {
+  const valid = Boolean(field.value.trim()) && field.validity.valid;
+  const error = document.getElementById(field.id + '-error');
+  if (valid) field.removeAttribute('aria-invalid');
+  else field.setAttribute('aria-invalid', 'true');
+  error.hidden = valid;
+  error.textContent = valid ? '' : validationMessages[field.id];
+  return valid;
+}
 
 const projectId = new URLSearchParams(location.search).get('project');
 if (projectId && /^[a-z0-9-]{4,30}$/i.test(projectId)) {
@@ -16,17 +30,17 @@ if (projectId && /^[a-z0-9-]{4,30}$/i.test(projectId)) {
 }
 
 inquiry.addEventListener('input', event => {
-  event.target.setCustomValidity('');
+  const field = event.target;
+  if (field === message) messageCount.textContent = message.value.length.toLocaleString('en-PH') + ' / 1,500';
+  if (field.hasAttribute('aria-invalid')) validate(field);
 });
 
 inquiry.addEventListener('submit', event => {
   event.preventDefault();
-  for (const [label, field] of draftFields) {
-    if (!field.value.trim()) {
-      field.setCustomValidity('Enter a ' + label.toLowerCase() + '.');
-      field.reportValidity();
-      return;
-    }
+  const invalid = draftFields.map(([, field]) => field).filter(field => !validate(field));
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
   }
   const entries = draftFields.map(([label, field]) => {
     const group = document.createElement('div');

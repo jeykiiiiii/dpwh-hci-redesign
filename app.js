@@ -18,8 +18,8 @@ function element(tag, value, className) {
   return node;
 }
 
-function button(label, action) {
-  const node = element('button', label);
+function button(label, action, variant = '') {
+  const node = element('button', label, variant);
   node.type = 'button';
   node.addEventListener('click', action);
   return node;
@@ -144,6 +144,7 @@ let generation = 0;
 function dismiss() {
   generation++;
   suggestion.replaceChildren();
+  delete aiStatus.dataset.state;
   aiStatus.textContent = '';
   get('suggest').disabled = false;
 }
@@ -168,11 +169,12 @@ get('undo').addEventListener('click', () => {
 });
 
 function showFallback(message) {
+  aiStatus.dataset.state = 'fallback';
   aiStatus.textContent = message;
   const actions = element('div', '', 'actions');
   actions.append(button('Use directory search', () => search.focus()),
     button('Edit request', () => intent.focus()),
-    button('Dismiss', () => { dismiss(); intent.focus(); }));
+    button('Dismiss', () => { dismiss(); intent.focus(); }, 'quiet'));
   suggestion.replaceChildren(actions);
 }
 
@@ -186,6 +188,7 @@ async function suggest(simulateFailure = false) {
   const current = generation;
   const submit = get('suggest');
   submit.disabled = true;
+  aiStatus.dataset.state = 'loading';
   aiStatus.textContent = 'Finding a possible match…';
   suggestion.replaceChildren(button('Cancel suggestion', () => { dismiss(); intent.focus(); }));
   try {
@@ -201,13 +204,14 @@ async function suggest(simulateFailure = false) {
       return;
     }
     aiStatus.textContent = 'AI suggestion ready.';
+    aiStatus.dataset.state = 'ready';
     const card = element('div', '', 'suggestion');
-    card.append(element('strong', 'AI suggestion · Strong text match'),
-      element('p', match.agency.name),
+    card.append(element('p', 'AI suggestion · Strong text match', 'suggestion-label'),
+      element('h3', match.agency.name),
       element('p', 'Matched terms: ' + match.evidence.join(', ') + '. Check the agency before opening its website.'));
     const actions = element('div', '', 'actions');
-    actions.append(button('Show in directory', () => showAgency(match.agency)),
-      button('Edit request', () => intent.focus()), button('Dismiss', () => { dismiss(); intent.focus(); }));
+    actions.append(button('Show in directory', () => showAgency(match.agency), 'primary'),
+      button('Edit request', () => intent.focus()), button('Dismiss', () => { dismiss(); intent.focus(); }, 'quiet'));
     card.append(actions);
     suggestion.replaceChildren(card);
   } catch {

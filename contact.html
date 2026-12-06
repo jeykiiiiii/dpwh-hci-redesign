@@ -17,16 +17,15 @@
 <main id="main" tabindex="-1">
 <section class="hero subhero"><div class="wrap"><h1>Contact DPWH</h1><p class="intro">Prepare an inquiry or find the office that can help.</p></div></section>
 <div class="wrap section-block contact-layout">
-  <aside class="contact-options" aria-labelledby="options-title"><h2 id="options-title">Contact options</h2><a href="https://www.dpwh.gov.ph/dpwh/contact">Official feedback form ↗</a><a href="https://www.dpwh.gov.ph/dpwh/directory/index">Find a regional office ↗</a><a href="government-links.html">Find another government agency →</a></aside>
   <div class="form-card">
     <h2>Prepare your message</h2>
     <p class="muted">Review a draft in this prototype. To send it, use the official DPWH form.</p>
     <ol class="draft-steps" aria-label="Draft progress"><li id="draft-step" aria-current="step">Write draft</li><li id="review-step">Review and continue</li></ol>
     <form id="inquiry">
-      <div class="field"><label for="topic">Topic</label><select id="topic" required><option value="">Select a topic</option><option>Bridges</option><option>Building Code</option><option>Commendations or acknowledgements</option><option>Flood Control</option><option>Human Resource</option><option>Other infrastructure</option><option>Procurement or bidding</option><option>Request for information</option><option>Right of Way (ROW)</option><option>Roads</option><option>Suggestions or recommendations</option></select></div>
-      <div class="field"><label for="subject">Subject</label><input id="subject" maxlength="120" required placeholder="e.g. Pothole on a national road"></div>
-      <div class="field"><label for="message">Message</label><p class="muted" id="message-tip">Include the location, what happened, and when. Leave out personal details in this prototype.</p><textarea id="message" rows="5" maxlength="1500" aria-describedby="message-tip" required></textarea></div>
-      <button class="primary" type="submit">Review draft</button>
+      <div class="field"><label for="topic">Topic <span class="required" aria-hidden="true">*</span></label><select id="topic" required aria-describedby="topic-error"><option value="">Select a topic</option><option>Bridges</option><option>Building Code</option><option>Commendations or acknowledgements</option><option>Flood Control</option><option>Human Resource</option><option>Other infrastructure</option><option>Procurement or bidding</option><option>Request for information</option><option>Right of Way (ROW)</option><option>Roads</option><option>Suggestions or recommendations</option></select><p class="field-error" id="topic-error" hidden></p></div>
+      <div class="field"><label for="subject">Subject <span class="required" aria-hidden="true">*</span></label><input id="subject" maxlength="120" required aria-describedby="subject-error" placeholder="e.g. Pothole on a national road"><p class="field-error" id="subject-error" hidden></p></div>
+      <div class="field"><label for="message">Message <span class="required" aria-hidden="true">*</span></label><p class="muted" id="message-tip">Include the location, what happened, and when. Leave out personal details in this prototype.</p><textarea id="message" rows="5" maxlength="1500" aria-describedby="message-tip message-error" required></textarea><div class="field-feedback"><p class="field-error" id="message-error" hidden></p><span class="character-count" id="message-count" aria-hidden="true">0 / 1,500</span></div></div>
+      <div class="submit-row"><span class="muted">* Required fields</span><button class="primary" type="submit">Review draft <span aria-hidden="true">→</span></button></div>
     </form>
     <section id="inquiry-review" hidden aria-labelledby="review-title">
       <h3 id="review-title" tabindex="-1">Review your draft</h3>
@@ -35,6 +34,7 @@
       <div class="actions"><button id="edit-draft" type="button">Edit draft</button><a class="action primary" href="https://www.dpwh.gov.ph/dpwh/contact" target="_blank" rel="noopener noreferrer">Open official form ↗</a></div>
     </section>
   </div>
+  <aside class="contact-options" aria-labelledby="options-title"><h2 id="options-title">Contact options</h2><a href="https://www.dpwh.gov.ph/dpwh/contact">Official feedback form ↗</a><a href="https://www.dpwh.gov.ph/dpwh/directory/index">Find a regional office ↗</a><a href="government-links.html">Find another government agency →</a></aside>
 </div>
 </main>
 <footer class="site-footer">
