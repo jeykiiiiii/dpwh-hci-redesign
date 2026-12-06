@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | DPWH redesign prototype</title>
+<link rel="stylesheet" href="styles.css">
+<script src="projects-data.js" defer></script>
+<script src="projects.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon"><div class="wrap">Republic of the Philippines <span>Classroom prototype</span></div></div>
+<header><div class="wrap masthead">
+  <a class="brand" href="index.html"><img src="dpwh.ico" alt="" width="44" height="44"><span>Department of Public<br>Works and Highways</span></a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="government-links.html">Government Links</a><a href="contact.html">Contact Us</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero subhero"><div class="wrap"><h1>Infrastructure projects</h1><p class="intro">Find records from the saved DPWH project page and inspect the office, location, and reported status.</p></div></section>
+<div class="wrap section-block project-section">
+  <p class="scope-note">Archived snapshot. Check <a href="https://www.dpwh.gov.ph/dpwh/projects/infrastructure">the official DPWH project page ↗</a> for current information.</p>
+  <form id="project-filters" class="project-filters" aria-label="Filter projects">
+    <div class="field stretch"><label for="project-query">Search projects</label><input type="search" id="project-query" placeholder="Project ID, name, or location" autocomplete="off" maxlength="120"></div>
+    <div class="field"><label for="region">Region</label><select id="region"><option value="">All regions</option></select></div>
+    <div class="field"><label for="status">Reported status</label><select id="status"><option value="">All statuses</option></select></div>
+    <button id="reset-projects" type="button">Reset filters</button>
+  </form>
+  <h2 id="project-results-title" tabindex="-1">Project records</h2>
+  <p id="project-count" class="muted" role="status"></p>
+  <ul id="project-results" class="project-list"></ul>
+  <div id="project-empty" class="empty" hidden><h3>No matching projects</h3><p>Try a shorter search or remove one of the filters.</p><button type="button" id="show-all-projects">Show all projects</button></div>
+  <button id="more-projects" type="button" hidden>Show more projects</button>
+  <noscript><p>Enable JavaScript to browse the saved project records.</p></noscript>
+</div>
+</main>
+<footer><div class="wrap"><span>Department of Public Works and Highways</span><a href="https://www.dpwh.gov.ph/dpwh/">Official DPWH website ↗</a></div></footer>
+</body>
+</html>

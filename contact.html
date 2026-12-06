@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | DPWH redesign prototype</title>
+<link rel="stylesheet" href="styles.css">
+<script src="contact.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon"><div class="wrap">Republic of the Philippines <span>Classroom prototype</span></div></div>
+<header><div class="wrap masthead">
+  <a class="brand" href="index.html"><img src="dpwh.ico" alt="" width="44" height="44"><span>Department of Public<br>Works and Highways</span></a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="government-links.html">Government Links</a><a href="contact.html" aria-current="page">Contact Us</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero subhero"><div class="wrap"><h1>Contact DPWH</h1><p class="intro">Prepare an inquiry or find the office that can help.</p></div></section>
+<div class="wrap section-block contact-layout">
+  <aside class="contact-options" aria-labelledby="options-title"><h2 id="options-title">Contact options</h2><a href="https://www.dpwh.gov.ph/dpwh/contact">Official feedback form ↗</a><a href="https://www.dpwh.gov.ph/dpwh/directory/index">Find a regional office ↗</a><a href="government-links.html">Find another government agency →</a></aside>
+  <div class="form-card">
+    <h2>Prepare your message</h2>
+    <p class="muted">Review a draft in this prototype. To send it, use the official DPWH form.</p>
+    <form id="inquiry">
+      <div class="field"><label for="topic">Topic</label><select id="topic" required><option value="">Select a topic</option><option>Bridges</option><option>Building Code</option><option>Commendations or acknowledgements</option><option>Flood Control</option><option>Human Resource</option><option>Other infrastructure</option><option>Procurement or bidding</option><option>Request for information</option><option>Right of Way (ROW)</option><option>Roads</option><option>Suggestions or recommendations</option></select></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" maxlength="120" required placeholder="e.g. Pothole on a national road"></div>
+      <div class="field"><label for="message">Message</label><p class="muted" id="message-tip">Include the location, what happened, and when. Leave out personal details in this prototype.</p><textarea id="message" rows="5" maxlength="1500" aria-describedby="message-tip" required></textarea></div>
+      <button class="primary" type="submit">Review draft</button>
+    </form>
+    <section id="inquiry-review" hidden aria-labelledby="review-title">
+      <h3 id="review-title" tabindex="-1">Review your draft</h3>
+      <dl id="review-values"></dl>
+      <p class="muted">Your draft stays in this tab. Transfer it to the official form yourself.</p>
+      <div class="actions"><button id="edit-draft" type="button">Edit draft</button><a class="action primary" href="https://www.dpwh.gov.ph/dpwh/contact" target="_blank" rel="noopener noreferrer">Open official form ↗</a></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><span>Department of Public Works and Highways</span><a href="https://www.dpwh.gov.ph/dpwh/">Official DPWH website ↗</a></div></footer>
+</body>
+</html>
